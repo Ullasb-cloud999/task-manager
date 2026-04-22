@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Task Analytics</h2>
+
+<canvas id="chart" width="400" height="200"></canvas>
+
+<script>
+let data = {{data|tojson}};
+
+let labels = data.map(d => d[0]);
+let values = data.map(d => d[1]);
+
+new Chart(document.getElementById("chart"), {
+    type: "pie",
+    data: {
+        labels: labels,
+        datasets: [{
+            data: values
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
